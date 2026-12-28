@@ -381,12 +381,14 @@ footer strong {
     <h2 class="heading">Đơn Ứng Tuyển</h2>
     <p class="sub">Hãy để chúng mình biết thêm về bạn</p>
 
-    <form id="application">
+    <form id="application" action="https://formsubmit.app/f/ytpytjsxvf" method="POST">
+        <input type="hidden" name="_subject" value="Đơn ứng tuyển mới - Tử Nguyệt Ký">
+        <input type="text" name="_gotcha" style="display:none">
         <label>Tên / Biệt danh *</label>
-        <input type="text" id="name" placeholder="Nhập tên của bạn..." required>
+        <input type="text" id="name" name="name" placeholder="Nhập tên của bạn..." required>
 
         <label>Vị trí ứng tuyển *</label>
-        <select id="position" required>
+        <select id="position" name="position" required>
             <option value="">-- Chọn vị trí --</option>
             <option>Editor</option>
             <option>VA (Voice Actor)</option>
@@ -394,7 +396,7 @@ footer strong {
         </select>
 
         <label>Có từng dính drama? *</label>
-        <select id="drama" required>
+        <select id="drama" name="drama" required>
             <option value="">-- Chọn câu trả lời --</option>
             <option>Có</option>
             <option>Không</option>
@@ -402,10 +404,10 @@ footer strong {
         </select>
 
         <label>Năm sinh *</label>
-        <input type="number" id="year" placeholder="Ví dụ: 2008" min="1900" max="2026" required>
+        <input type="number" id="year" name="year" placeholder="Ví dụ: 2008" min="1900" max="2026" required>
 
         <label class="check">
-            <input type="checkbox" id="agree" required>
+            <input type="checkbox" id="agree" name="agree" value="Đã đồng ý nội quy" required>
             Tôi đã đọc và đồng ý với luật nhóm Tử Nguyệt Ký.
         </label>
 
@@ -421,49 +423,7 @@ footer strong {
 </footer>
 
 <script>
-document.getElementById("application").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const name = document.getElementById("name").value.trim();
-    const position = document.getElementById("position").value;
-    const drama = document.getElementById("drama").value;
-    const year = Number(document.getElementById("year").value);
-    const agree = document.getElementById("agree").checked;
-
-    if (!name || !position || !drama || !year || !agree) {
-        alert("Vui lòng điền đầy đủ thông tin!");
-        return;
-    }
-
-    if (year < 1900 || year > 2026) {
-        alert("Năm sinh không hợp lệ!");
-        return;
-    }
-
-    const application = {
-        name,
-        position,
-        drama,
-        year,
-        date: new Date().toLocaleString("vi-VN")
-    };
-
-    // Lưu tạm đơn trên trình duyệt
-    const applications = JSON.parse(
-        localStorage.getItem("tuNguyetKyApplications") || "[]"
-    );
-
-    applications.push(application);
-    localStorage.setItem(
-        "tuNguyetKyApplications",
-        JSON.stringify(applications)
-    );
-
-    document.getElementById("message").innerText =
-        "☾ Đơn ứng tuyển đã được lưu trên thiết bị này. Cảm ơn bạn đã gia nhập Tử Nguyệt Ký!";
-
-    this.reset();
-});
+// Form được gửi trực tiếp đến FormSubmit qua phương thức POST.
 </script>
 
 </body>
