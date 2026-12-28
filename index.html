@@ -1,0 +1,470 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tử Nguyệt Ký | Tuyển Thành Viên</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #090711;
+    color: #eee6f5;
+    font-family: 'Be Vietnam Pro', sans-serif;
+    overflow-x: hidden;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(9,7,17,0.88);
+    backdrop-filter: blur(12px);
+    z-index: 100;
+    border-bottom: 1px solid #382748;
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    color: #d9b9f3;
+    font-size: 25px;
+    letter-spacing: 3px;
+}
+
+nav a {
+    color: #c9bdd7;
+    text-decoration: none;
+    margin-left: 22px;
+    font-size: 12px;
+}
+
+nav a:hover {
+    color: #d9aaff;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background:
+    radial-gradient(circle at 50% 40%, #49305c 0%, #171020 35%, #090711 75%);
+    position: relative;
+}
+
+.moon {
+    font-size: 75px;
+    color: #eadbff;
+    text-shadow: 0 0 35px #b57be8;
+    animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 15px #9b65bd; }
+    to { text-shadow: 0 0 55px #e3c5ff; }
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(48px, 10vw, 90px);
+    letter-spacing: 9px;
+    color: #e4c8ff;
+    margin: 20px 0;
+}
+
+.hero p {
+    color: #c1afce;
+    font-size: 14px;
+    line-height: 2;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 30px;
+    margin-top: 30px;
+    border: 1px solid #b88bd8;
+    color: #e9d5ff;
+    text-decoration: none;
+    transition: .3s;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.btn:hover {
+    background: #744a91;
+    box-shadow: 0 0 20px #a76bd1;
+}
+
+section {
+    padding: 90px 8%;
+}
+
+.heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 43px;
+    text-align: center;
+    color: #dcbcf7;
+    margin-bottom: 18px;
+}
+
+.sub {
+    text-align: center;
+    color: #a99bb4;
+    font-size: 13px;
+    margin-bottom: 45px;
+}
+
+.intro {
+    max-width: 750px;
+    margin: auto;
+    text-align: center;
+    line-height: 2.2;
+    color: #c9bdd3;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: linear-gradient(145deg,#21182d,#100d19);
+    border: 1px solid #49335c;
+    padding: 35px 25px;
+    text-align: center;
+    transition: .3s;
+    border-radius: 5px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: #c18ee9;
+    box-shadow: 0 0 25px #54346c55;
+}
+
+.card h3 {
+    color: #d8b4f5;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    font-size: 13px;
+    color: #b9adbf;
+    line-height: 2;
+}
+
+.rules {
+    max-width: 750px;
+    margin: auto;
+    background: #17111f;
+    border: 1px solid #49335c;
+    padding: 30px;
+}
+
+.rules p {
+    padding: 12px 0;
+    border-bottom: 1px solid #30243b;
+    color: #c9bdd3;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.quote {
+    text-align: center;
+    color: #d4aaf0;
+    margin-top: 30px;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+form {
+    max-width: 600px;
+    margin: auto;
+    background: #17111f;
+    padding: 35px;
+    border: 1px solid #604575;
+}
+
+label {
+    display: block;
+    color: #d7b7ed;
+    margin: 18px 0 8px;
+    font-size: 13px;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    background: #0d0a13;
+    border: 1px solid #4c385d;
+    color: white;
+    outline: none;
+    border-radius: 3px;
+}
+
+input:focus, select:focus {
+    border-color: #c08ce9;
+}
+
+.check {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #c9bdd3;
+}
+
+.check input {
+    width: auto;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    margin-top: 25px;
+    background: #65417c;
+    color: white;
+    border: 1px solid #b98bd9;
+    cursor: pointer;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+button:hover {
+    background: #875ba4;
+}
+
+#message {
+    text-align: center;
+    color: #d9b9f3;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    background: #06050b;
+    color: #94829f;
+    font-size: 12px;
+    line-height: 2.5;
+    border-top: 1px solid #382748;
+}
+
+footer strong {
+    color: #d9b9f3;
+    font-family: 'Cormorant Garamond',serif;
+    font-size: 25px;
+}
+
+@media(max-width:600px) {
+    header { padding: 15px; }
+    .logo { font-size: 19px; }
+    nav a { margin-left: 9px; font-size: 10px; }
+    section { padding: 70px 6%; }
+    .heading { font-size: 35px; }
+    form { padding: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">☾ TỬ NGUYỆT KÝ</div>
+    <nav>
+        <a href="#home">Trang chủ</a>
+        <a href="#recruit">Tuyển dụng</a>
+        <a href="#rules">Luật nhóm</a>
+        <a href="#apply">Ứng tuyển</a>
+    </nav>
+</header>
+
+<div class="hero" id="home">
+    <div class="moon">☾</div>
+    <h1>TỬ NGUYỆT KÝ</h1>
+    <p>
+        Gửi thanh âm vào những trang truyện.<br>
+        Viết nên thế giới bằng cảm xúc.
+    </p>
+    <a href="#apply" class="btn">GIA NHẬP NGAY</a>
+</div>
+
+<section>
+    <h2 class="heading">Về Tử Nguyệt Ký</h2>
+    <p class="sub">Một nơi dành cho những tâm hồn yêu tiểu thuyết</p>
+    <div class="intro">
+        Tử Nguyệt Ký là nơi hội tụ những người yêu thích tiểu thuyết,
+        giọng đọc và nghệ thuật kể chuyện. Chúng mình cùng nhau
+        tạo nên những tác phẩm bằng sự sáng tạo, đam mê và cảm xúc.
+        Không cần bạn hoàn hảo, chỉ cần bạn thật sự muốn đồng hành.
+    </div>
+</section>
+
+<section id="recruit">
+    <h2 class="heading">Chiêu Mộ Thành Viên</h2>
+    <p class="sub">Hiện tại chúng mình đang tìm kiếm những vị trí sau</p>
+
+    <div class="cards">
+        <div class="card">
+            <h3>EDITOR</h3>
+            <p>
+                Biết chỉnh sửa âm thanh hoặc video.<br>
+                Có óc sáng tạo.<br>
+                Có trách nhiệm với sản phẩm.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>VOICE ACTOR</h3>
+            <p>
+                Có khả năng đọc thoại.<br>
+                Biết truyền tải cảm xúc.<br>
+                Không yêu cầu giọng chuyên nghiệp.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>BIÊN KỊCH</h3>
+            <p>
+                Yêu thích tiểu thuyết.<br>
+                Có khả năng viết và chỉnh sửa thoại.<br>
+                Sáng tạo và có trách nhiệm.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="rules">
+    <h2 class="heading">☾ Nguyệt Luật ☽</h2>
+    <p class="sub">Quy tắc dành cho thành viên Tử Nguyệt Ký</p>
+
+    <div class="rules">
+        <p>01. Tôn trọng tất cả thành viên, không phân biệt chức vụ.</p>
+        <p>02. Không gây war, công kích cá nhân hoặc tạo drama.</p>
+        <p>03. Không tự ý tiết lộ thông tin nội bộ.</p>
+        <p>04. Không đạo nhái hoặc nhận sản phẩm người khác là của mình.</p>
+        <p>05. Hoàn thành nhiệm vụ hoặc báo trước nếu không thể thực hiện.</p>
+        <p>06. Không spam hoặc gây mất trật tự trong nhóm.</p>
+        <p>07. Có mâu thuẫn hãy giải quyết văn minh.</p>
+        <p>08. Đã tham gia thì cần có trách nhiệm với tập thể.</p>
+
+        <div class="quote">
+            "Một người có thể tạo nên thanh âm,<br>
+            nhưng cả nhóm mới có thể tạo nên một câu chuyện."
+        </div>
+    </div>
+</section>
+
+<section id="apply">
+    <h2 class="heading">Đơn Ứng Tuyển</h2>
+    <p class="sub">Hãy để chúng mình biết thêm về bạn</p>
+
+    <form id="application">
+        <label>Tên / Biệt danh *</label>
+        <input type="text" id="name" placeholder="Nhập tên của bạn..." required>
+
+        <label>Vị trí ứng tuyển *</label>
+        <select id="position" required>
+            <option value="">-- Chọn vị trí --</option>
+            <option>Editor</option>
+            <option>VA (Voice Actor)</option>
+            <option>Biên kịch</option>
+        </select>
+
+        <label>Có từng dính drama? *</label>
+        <select id="drama" required>
+            <option value="">-- Chọn câu trả lời --</option>
+            <option>Có</option>
+            <option>Không</option>
+            <option>Không muốn chia sẻ</option>
+        </select>
+
+        <label>Năm sinh *</label>
+        <input type="number" id="year" placeholder="Ví dụ: 2008" min="1900" max="2026" required>
+
+        <label class="check">
+            <input type="checkbox" id="agree" required>
+            Tôi đã đọc và đồng ý với luật nhóm Tử Nguyệt Ký.
+        </label>
+
+        <button type="submit">GỬI ĐƠN ỨNG TUYỂN</button>
+        <div id="message"></div>
+    </form>
+</section>
+
+<footer>
+    <strong>☾ TỬ NGUYỆT KÝ ☽</strong><br>
+    Ánh trăng có thể tàn, nhưng câu chuyện vẫn còn vang mãi.<br>
+    © 2026 Tử Nguyệt Ký. All rights reserved.
+</footer>
+
+<script>
+document.getElementById("application").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const position = document.getElementById("position").value;
+    const drama = document.getElementById("drama").value;
+    const year = Number(document.getElementById("year").value);
+    const agree = document.getElementById("agree").checked;
+
+    if (!name || !position || !drama || !year || !agree) {
+        alert("Vui lòng điền đầy đủ thông tin!");
+        return;
+    }
+
+    if (year < 1900 || year > 2026) {
+        alert("Năm sinh không hợp lệ!");
+        return;
+    }
+
+    const application = {
+        name,
+        position,
+        drama,
+        year,
+        date: new Date().toLocaleString("vi-VN")
+    };
+
+    // Lưu tạm đơn trên trình duyệt
+    const applications = JSON.parse(
+        localStorage.getItem("tuNguyetKyApplications") || "[]"
+    );
+
+    applications.push(application);
+    localStorage.setItem(
+        "tuNguyetKyApplications",
+        JSON.stringify(applications)
+    );
+
+    document.getElementById("message").innerText =
+        "☾ Đơn ứng tuyển đã được lưu trên thiết bị này. Cảm ơn bạn đã gia nhập Tử Nguyệt Ký!";
+
+    this.reset();
+});
+</script>
+
+</body>
+</html>
