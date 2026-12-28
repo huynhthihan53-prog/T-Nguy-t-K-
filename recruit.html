@@ -119,7 +119,56 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;backg
 .photo-ribbon,.gallery,.character-stage{display:none!important}
 @media(max-width:600px){.arcane-portal{width:270px;height:270px;right:-125px;bottom:-115px;opacity:.19}}
 @media(prefers-reduced-motion:reduce){.arcane-portal:before,.arcane-portal:after,.arcane-portal span,.arcane-seal .inner-spin,.sin-wheel .wheel-spin,.sin-wheel:before{animation:none!important}}
-</style></head><body><div class="arcane-portal" aria-hidden="true"><span></span></div><header><a class="logo" href="index.html">☾ TỬ NGUYỆT KÝ</a><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><nav id="site-menu"><a class="" href="index.html">Trang chủ</a><a class="" href="members.html">Thành viên</a><a class="active" href="recruit.html">Tuyển dụng</a><a class="" href="rules.html">Nội quy</a><a class="" href="contact.html">Liên hệ</a></nav></header><section class="hero"><div class="moon">☾</div><h1>CHIÊU MỘ</h1><p class="lead">Team mới thành lập – đang tìm kiếm những người đồng hành.</p><div class="arcane-seal" aria-hidden="true"><svg viewBox="0 0 500 500"><g><circle cx="250" cy="250" r="238"/><circle cx="250" cy="250" r="222" class="bright"/><circle cx="250" cy="250" r="196"/><circle cx="250" cy="250" r="178"/><polygon points="250,30 440,360 60,360"/><polygon points="250,470 60,140 440,140"/><polygon points="250,55 445,250 250,445 55,250"/><path d="M250 72 L285 215 L428 250 L285 285 L250 428 L215 285 L72 250 L215 215 Z"/><g class="inner-spin"><circle cx="250" cy="250" r="150" stroke-dasharray="3 8"/><circle cx="250" cy="250" r="130"/><polygon points="250,105 375,250 250,395 125,250"/><path d="M150 150L350 350M350 150L150 350M250 105V395M105 250H395"/></g><text x="250" y="22" text-anchor="middle">✦ NOCTIS ✦</text><text x="250" y="490" text-anchor="middle">☾ TỬ NGUYỆT ☽</text></g></svg></div></section><section class="character-stage reveal" aria-label="Hai nhân vật hộ mệnh Tử Nguyệt Ký">
+
+/* Tử Nguyệt Ký — giao diện đại tu */
+:root{--violet:#c99af4;--violet2:#8b55bd;--ink:#080610;--line:#6d4b88}
+body{background:radial-gradient(ellipse at 50% 0%,#21142f 0%,#0a0711 42%,#06050b 100%);color:#f4eaff}
+body:before{opacity:.75;background-size:72px 72px,119px 119px;animation:stars 18s linear infinite}
+header{background:rgba(8,5,15,.82);border-bottom:1px solid #b985df55;box-shadow:0 8px 35px #0009,0 1px 18px #9d64c522}
+nav a{border:1px solid transparent;border-radius:30px;padding:9px 13px;transition:.3s}
+nav a:hover,nav a.active{border-color:#c99af477;background:linear-gradient(120deg,#6f399b55,#1b1028);box-shadow:0 0 20px #a86dd533;color:#fff}
+.hero{min-height:84vh;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#43265c 0%,#1b1028 34%,#090711 76%)}
+.hero:after{content:"";position:absolute;z-index:0;width:min(78vw,680px);aspect-ratio:1;left:50%;top:52%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:repeating-radial-gradient(circle,transparent 0 38px,#d6aaff16 39px 40px,transparent 41px 61px);mask-image:radial-gradient(circle,transparent 0 20%,#000 42% 75%,transparent 78%);animation:haloPulse 6s ease-in-out infinite}
+@keyframes haloPulse{50%{opacity:.38;filter:brightness(1.8);transform:translate(-50%,-50%) scale(1.05)}}
+.hero>*:not(.arcane-seal):not(.hero-orbits){position:relative;z-index:2}
+.hero h1{font-size:clamp(43px,9vw,88px);letter-spacing:clamp(3px,1vw,10px);background:linear-gradient(100deg,#fff0ff,#dcb6ff 42%,#9c6ac8 70%,#fff0ff);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:titleShine 7s linear infinite;text-shadow:none}
+@keyframes titleShine{to{background-position:220% center}}
+.hero .lead{max-width:650px;text-shadow:0 0 18px #d6b2f455}
+.moon{position:relative;z-index:2;filter:drop-shadow(0 0 18px #d6aaff)}
+.arcane-seal{width:min(88vw,600px);opacity:.31;filter:drop-shadow(0 0 22px #c18bea)}
+.arcane-seal svg{animation:sealSpin 62s linear infinite}
+.arcane-seal .inner-spin{animation:sealSpin 23s linear infinite reverse}
+.hero-orbits{position:absolute;z-index:1;left:50%;top:50%;width:min(86vw,640px);aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;border:1px solid #e0c1ff66;border-radius:50%;box-shadow:0 0 30px #a76ad522,inset 0 0 30px #a76ad522;animation:orbitA 34s linear infinite}
+.hero-orbits:before,.hero-orbits:after{content:"";position:absolute;inset:7%;border:1px dashed #d9b5f477;border-radius:50%;box-shadow:0 0 14px #c18bea44;animation:orbitB 24s linear infinite}
+.hero-orbits:after{inset:17%;border:1px dotted #f0d9ff99;animation:orbitA 17s linear infinite}
+.hero-orbits i{position:absolute;left:50%;top:-8px;width:15px;height:15px;border-radius:50%;background:#f4ddff;box-shadow:0 0 10px 4px #c78df7,0 0 28px 8px #8d4acb}
+.hero-orbits b{position:absolute;right:9%;bottom:19%;width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 18px 5px #c48cf4}
+@keyframes orbitA{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes orbitB{to{transform:rotate(-360deg)}}
+.btn{border:1px solid #e1c1ff;background:linear-gradient(110deg,#62358c,#29153d);box-shadow:0 0 22px #a96be955,inset 0 0 18px #e2c3ff22;letter-spacing:2px}
+.btn:hover{transform:translateY(-4px) scale(1.035);box-shadow:0 0 35px #bd8be9aa}
+main{max-width:1120px;padding-top:78px}
+main h2{letter-spacing:1px;text-shadow:0 0 18px #a96bdc55}
+.panel,.card{position:relative;overflow:hidden;border:1px solid #9365b477;background:linear-gradient(145deg,#21132fef,#100b19f5);box-shadow:0 15px 45px #0008,0 0 24px #a96bdc12}
+.panel:before,.card:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 20%,#dcbaff0b 48%,transparent 70%);transform:translateX(-100%);transition:transform .9s}
+.panel:hover:before,.card:hover:before{transform:translateX(100%)}
+.card{border-radius:14px;transform-style:preserve-3d}
+.card:hover{transform:translateY(-9px) rotateX(2deg);border-color:#e0bdff;box-shadow:0 18px 45px #0009,0 0 28px #a96bdc44}
+.card h3{color:#ecd7ff;text-shadow:0 0 15px #b77be8}
+.reveal{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
+.sin-wheel{border-color:#d3a6f477;background:radial-gradient(circle,#38204d 0%,#140d20 64%,#090711 100%);box-shadow:0 0 65px #8c4bb955,inset 0 0 35px #a96bdc2c}
+.sin-wheel .wheel-spin{animation:sealSpin 34s linear infinite}
+.arcane-portal{right:-115px;bottom:-130px;width:460px;height:460px;opacity:.28}
+.arcane-portal:before{inset:12px;animation:portalSpin 18s linear infinite}
+.arcane-portal:after{inset:45px;animation:portalSpinBack 13s linear infinite}
+.arcane-portal span{inset:82px;animation:portalSpin 8s linear infinite}
+#moon-progress{height:3px;background:linear-gradient(90deg,#7d42ad,#f0d5ff,#9c61cb);box-shadow:0 0 12px #d9aaff}
+body.page-leaving{animation:pageOut .28s ease both}
+@keyframes pageOut{to{opacity:0;transform:translateX(-28px);filter:blur(3px)}}
+.photo-ribbon,.gallery,.character-stage{display:none!important}
+@media(max-width:720px){header{padding:12px 5%}.hero{min-height:76vh;padding:75px 16px}.hero-orbits{width:94vw}.arcane-seal{width:96vw}.arcane-portal{width:300px;height:300px;right:-145px;bottom:-130px}main{padding:48px 5% 70px}.panel{padding:23px 18px}.card{padding:24px 18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style></head><body><div class="arcane-portal" aria-hidden="true"><span></span></div><header><a class="logo" href="index.html">☾ TỬ NGUYỆT KÝ</a><button class="menu-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><nav id="site-menu"><a class="" href="index.html">Trang chủ</a><a class="" href="members.html">Thành viên</a><a class="active" href="recruit.html">Tuyển dụng</a><a class="" href="rules.html">Nội quy</a><a class="" href="contact.html">Liên hệ</a></nav></header><section class="hero"><div class="hero-orbits" aria-hidden="true"><i></i><b></b></div><div class="moon">☾</div><h1>CHIÊU MỘ</h1><p class="lead">Team mới thành lập – đang tìm kiếm những người đồng hành.</p><div class="arcane-seal" aria-hidden="true"><svg viewBox="0 0 500 500"><g><circle cx="250" cy="250" r="238"/><circle cx="250" cy="250" r="222" class="bright"/><circle cx="250" cy="250" r="196"/><circle cx="250" cy="250" r="178"/><polygon points="250,30 440,360 60,360"/><polygon points="250,470 60,140 440,140"/><polygon points="250,55 445,250 250,445 55,250"/><path d="M250 72 L285 215 L428 250 L285 285 L250 428 L215 285 L72 250 L215 215 Z"/><g class="inner-spin"><circle cx="250" cy="250" r="150" stroke-dasharray="3 8"/><circle cx="250" cy="250" r="130"/><polygon points="250,105 375,250 250,395 125,250"/><path d="M150 150L350 350M350 150L150 350M250 105V395M105 250H395"/></g><text x="250" y="22" text-anchor="middle">✦ NOCTIS ✦</text><text x="250" y="490" text-anchor="middle">☾ TỬ NGUYỆT ☽</text></g></svg></div></section><section class="character-stage reveal" aria-label="Hai nhân vật hộ mệnh Tử Nguyệt Ký">
 <article class="character-card"><span class="character-spark s1">✦</span><span class="character-spark s2">☾</span><span class="character-spark s3">✧</span>
 <svg class="character-art" viewBox="0 0 320 360" role="img" aria-label="Pháp sư nam tóc đen mặc áo choàng tím"><defs><linearGradient id="maleRobe" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#a879d7"/><stop offset="1" stop-color="#21132f"/></linearGradient><linearGradient id="maleHair" x1="0" x2="1"><stop stop-color="#17101f"/><stop offset="1" stop-color="#65417b"/></linearGradient></defs><ellipse cx="160" cy="330" rx="93" ry="12" fill="#9e6bd0" opacity=".22"/><path d="M83 320Q91 235 124 208L196 208Q231 240 240 320Z" fill="url(#maleRobe)" stroke="#d9b7ff" stroke-width="2"/><path d="M124 210L160 260L196 210L184 320H136Z" fill="#17101f" stroke="#c9a2ee"/><path d="M125 213L160 258L195 213L182 205H138Z" fill="#d7b7f4"/><path d="M133 150Q125 91 160 83Q199 87 190 153L181 195Q160 218 139 194Z" fill="#f0d4cc"/><path d="M126 146Q105 93 145 65Q183 44 205 91L190 132L181 105Q158 126 126 146Z" fill="url(#maleHair)" stroke="#a982c7" stroke-width="2"/><path d="M130 145Q116 122 125 100L108 118Q106 153 130 169M188 137Q205 111 197 89L215 112Q214 151 190 169" fill="#24162e"/><path d="M139 151h12m25 0h12" stroke="#4b315b" stroke-width="3" stroke-linecap="round"/><path d="M151 178q9 7 18 0" fill="none" stroke="#a76c8e" stroke-width="2"/><path d="M139 199L160 231L181 199" fill="none" stroke="#f0d4cc" stroke-width="3"/><path d="M105 245L77 292M215 245L243 292" stroke="#d6b4f2" stroke-width="5" stroke-linecap="round"/><path d="M160 260l-9 25 9 15 9-15Z" fill="#e5c5ff"/><circle cx="160" cy="284" r="7" fill="#fff0ff"/></svg>
 <h3>Nguyệt Ảnh · Nam</h3><p>THE MOONLIT WARDEN</p></article>
