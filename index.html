@@ -286,6 +286,37 @@ footer strong {
     .heading { font-size: 35px; }
     form { padding: 23px; }
 }
+
+/* Hieu ung chuyen dong Tử Nguyệt Ký */
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(circle at 15% 20%, #b98bd91a 0 1px, transparent 2px),
+              radial-gradient(circle at 80% 35%, #e6c9ff22 0 1px, transparent 2px),
+              radial-gradient(circle at 55% 75%, #b98bd91c 0 1px, transparent 2px);
+  background-size: 170px 170px, 230px 230px, 190px 190px;
+  animation: starDrift 24s linear infinite;
+}
+@keyframes starDrift { from { background-position: 0 0, 0 0, 0 0; } to { background-position: 170px 340px, -230px 460px, 190px -380px; } }
+header, main, section, footer, .hero { position: relative; }
+header { transition: background .35s, box-shadow .35s; }
+header.scrolled { background: rgba(9,7,17,.96); box-shadow: 0 5px 25px #0008; }
+.moon { animation: moonFloat 4s ease-in-out infinite, glow 3s infinite alternate; }
+@keyframes moonFloat { 0%,100% { transform: translateY(0) rotate(-5deg); } 50% { transform: translateY(-12px) rotate(5deg); } }
+.hero h1 { animation: titleGlow 4s ease-in-out infinite alternate; }
+@keyframes titleGlow { from { text-shadow: 0 0 8px #b98bd955; } to { text-shadow: 0 0 28px #c99af0aa, 0 0 48px #8c58b855; } }
+.btn, button { position: relative; overflow: hidden; }
+.btn::after, button::after { content:""; position:absolute; top:-40%; left:-70%; width:45%; height:180%; background:#ffffff25; transform:skewX(-25deg); transition:left .65s; }
+.btn:hover::after, button:hover::after { left:130%; }
+.card, .rules, form { box-shadow: 0 10px 35px #0003; }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.star-particle { position:fixed; z-index:1; pointer-events:none; color:#e8d3ff; opacity:0; text-shadow:0 0 10px #c18ee9; animation: twinkle var(--duration,4s) ease-in-out infinite; }
+@keyframes twinkle { 0%,100% { opacity:0; transform:scale(.5) rotate(0); } 50% { opacity:.75; transform:scale(1.15) rotate(35deg); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; transition-duration:.01ms !important; }
+  .reveal { opacity:1; transform:none; }
+}
+
 </style>
 </head>
 
@@ -424,6 +455,47 @@ footer strong {
 
 <script>
 // Form được gửi trực tiếp đến FormSubmit qua phương thức POST.
+</script>
+
+
+<script>
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('header');
+  const updateHeader = () => header && header.classList.toggle('scrolled', window.scrollY > 20);
+  updateHeader();
+  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  document.querySelectorAll('section, .hero, .card, .rules, form, footer').forEach(el => el.classList.add('reveal'));
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  } else {
+    document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+  }
+
+  if (!reduceMotion) {
+    const symbols = ['✦', '✧', '·'];
+    for (let i = 0; i < 18; i++) {
+      const star = document.createElement('span');
+      star.className = 'star-particle';
+      star.textContent = symbols[i % symbols.length];
+      star.style.left = (4 + Math.random() * 92) + 'vw';
+      star.style.top = (5 + Math.random() * 90) + 'vh';
+      star.style.setProperty('--duration', (3 + Math.random() * 4) + 's');
+      star.style.animationDelay = (Math.random() * 4) + 's';
+      star.style.fontSize = (8 + Math.random() * 10) + 'px';
+      document.body.appendChild(star);
+    }
+  }
+})();
 </script>
 
 </body>
