@@ -334,8 +334,9 @@ if([video,audio].some(x=>x&&x.size>50*1024*1024))return msg.textContent='Mỗi t
 const btn=form.querySelector('button[type="submit"]');btn.disabled=true;btn.textContent='ĐANG GỬI ĐƠN…';
 try{
 const upload=async(file,folder)=>{if(!file)return null;const ext=(file.name.split('.').pop()||'bin').toLowerCase().replace(/[^a-z0-9]/g,'');const path=folder+'/'+crypto.randomUUID()+'.'+ext;const {error}=await client.storage.from('recruitment-work').upload(path,file,{contentType:file.type||'application/octet-stream'});if(error)throw error;return path};
-msg.textContent='Đang tải bài dự tuyển lên…';
-const editor_video_path=await upload(video,'editor'),voice_audio_path=await upload(audio,'voice');
+msg.textContent=video&&audio?'Đang tải video và bản thu cùng lúc…':video?'Đang tải video dự tuyển…':audio?'Đang tải bản thu voice…':'Đang gửi thông tin đơn…';
+const [editor_video_path,voice_audio_path]=await Promise.all([upload(video,'editor'),upload(audio,'voice')]);
+msg.textContent='Đã tải tệp xong, đang gửi đơn ứng tuyển…';
 const data={name:String(fd.get('name')||'').trim(),position:p.join(', '),experience:String(fd.get('experience')||'').trim(),drama:String(fd.get('drama')||''),year:Number(fd.get('year')),agree:fd.get('agree')==='Đã đồng ý nội quy',writing_sample:writing,editor_video_path,voice_audio_path,voice_gender:gender,voice_lines:lines.join(',')};
 const {data:r,error}=await client.functions.invoke('nguyet-admin',{body:{action:'submitApplication',...data}});if(error)throw new Error(r?.error||error.message);if(r?.error)throw new Error(r.error);
 form.reset();show();$('voiceScripts').innerHTML='';msg.textContent='✧ Đã gửi đơn và bài dự tuyển thành công! Boss hoặc Phó Boss sẽ xem xét.';
